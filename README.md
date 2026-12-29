@@ -1,6 +1,6 @@
 # Last-minute appointment filler
 
-A demo for a clinic that fills a cancelled appointment by text message. Danish and English. All names and numbers are made up, and no real text messages are sent.
+A demo for a dental clinic that fills a cancelled appointment by text message. Danish and English. All names and numbers are made up, and no real text messages are sent.
 
 ![The clinic desk beside four patient phones: one patient has the slot, another is told it is taken](screenshot.png)
 
@@ -28,7 +28,7 @@ Run the tests: `node --test src/rules.test.js`
 
 ## Limits
 
-The page is a sample that runs in one browser and forgets everything on reload. A real system adds clinic sign-in, the database, and an SMS service such as GatewayAPI.
+The page is a sample that runs in one browser and forgets everything on reload. It shows one clinic. A real system adds sign-in for each clinic, separate data per clinic, the database, and an SMS service such as GatewayAPI.
 
 Designed by Joe Mc Lien Florin. Built with AI coding tools. Font: Schibsted Grotesk, SIL Open Font License.
 
