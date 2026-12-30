@@ -23,12 +23,13 @@ Open `index.html`. Send the free slot, open a link on one of the phones and tap 
 | `src/page.html` | The page. `python3 build.py` makes `index.html` |
 | `supabase/schema.sql` | The same rules as a database function for Supabase |
 | `supabase/race-test.sh` | 40 taps at the same moment, 25 times over |
+| `supabase/clinic-test.sql` | Checks that two clinics cannot see each other's data |
 
 Run the tests: `node --test src/rules.test.js`
 
 ## Limits
 
-The page is a sample that runs in one browser and forgets everything on reload. It shows one clinic. A real system adds sign-in for each clinic, separate data per clinic, the database, and an SMS service such as GatewayAPI.
+The page is a sample that runs in one browser and forgets everything on reload. The page shows one clinic; the database file handles many, each with its own data. A real system adds sign-in for each clinic, the live database, and an SMS service such as GatewayAPI.
 
 Designed by Joe Mc Lien Florin. Built with AI coding tools. Font: Schibsted Grotesk, SIL Open Font License.
 
