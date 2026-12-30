@@ -4,9 +4,10 @@
 set -euo pipefail
 bad=0
 for round in $(seq 25); do
-  psql -qAt -c "truncate patients, offers, offer_links cascade;
-    insert into patients(first_name,phone,category,consent_at) select 'P'||g, lpad(g::text,8,'0'),'x',now() from generate_series(1,40) g;
-    insert into offers(starts_at,category) values (now()+interval '3 hours','x');
+  psql -qAt -c "truncate clinics cascade;
+    insert into clinics(name) values ('Test');
+    insert into patients(clinic_id,first_name,phone,category,consent_at) select c.id,'P'||g, lpad(g::text,8,'0'),'x',now() from clinics c, generate_series(1,40) g;
+    insert into offers(clinic_id,starts_at,category) select id, now()+interval '3 hours','x' from clinics;
     insert into offer_links(offer_id,patient_id) select o.id,p.id from offers o, patients p;"
   psql -qAt -c "select token from offer_links" > /tmp/tokens.$$
   psql -qAt -c "select now()+interval '1.2 seconds'" > /tmp/go.$$
